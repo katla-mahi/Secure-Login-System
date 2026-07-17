@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+
+<div class="card">
+  <h1>Two-factor verification</h1>
+  <p>Enter the 6-digit code from your authenticator app to finish logging in.</p>
+
+  <% if (errors && errors.length) { %>
+    <ul class="error-list">
+      <% errors.forEach(function(e) { %>
+        <li><%= e.msg %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <form action="/verify-2fa" method="POST" novalidate>
+    <label for="token">6-digit code</label>
+    <input
+      type="text"
+      id="token"
+      name="token"
+      inputmode="numeric"
+      pattern="[0-9]*"
+      maxlength="6"
+      autocomplete="one-time-code"
+      autofocus
+      required
+    />
+    <button type="submit" class="primary-button">Verify</button>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

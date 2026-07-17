@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<div class="card">
+  <h1>Welcome, <%= user.username %> 👋</h1>
+
+  <% if (successMessages && successMessages.length) { %>
+    <ul class="success-list">
+      <% successMessages.forEach(function(m) { %>
+        <li><%= m %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+  <% if (errorMessages && errorMessages.length) { %>
+    <ul class="error-list">
+      <% errorMessages.forEach(function(m) { %>
+        <li><%= m %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <p>You're logged in. This is the protected part of the app - only visible with a valid session.</p>
+
+  <div class="info-box">
+    <p><strong>Email:</strong> <%= user.email %></p>
+    <p><strong>Account created:</strong> <%= user.created_at %></p>
+    <p><strong>Two-factor authentication:</strong> <%= user.twofa_enabled ? "Enabled ✅" : "Disabled" %></p>
+  </div>
+
+  <% if (user.twofa_enabled) { %>
+    <form action="/disable-2fa" method="POST" class="inline-form">
+      <button type="submit" class="secondary-button">Turn off 2FA</button>
+    </form>
+  <% } else { %>
+    <a href="/setup-2fa" class="secondary-button">Set up 2FA</a>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

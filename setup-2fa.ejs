@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+
+<div class="card">
+  <h1>Set up two-factor authentication</h1>
+  <p>Scan this QR code with an authenticator app (Google Authenticator, Authy, etc.), then enter the 6-digit code it gives you to confirm.</p>
+
+  <img src="<%= qrCodeDataUrl %>" alt="2FA QR code" class="qr-code" />
+
+  <p class="hint">Can't scan it? Enter this key manually: <code><%= manualKey %></code></p>
+
+  <% if (errors && errors.length) { %>
+    <ul class="error-list">
+      <% errors.forEach(function(e) { %>
+        <li><%= e.msg %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <form action="/setup-2fa" method="POST" novalidate>
+    <label for="token">6-digit code</label>
+    <input
+      type="text"
+      id="token"
+      name="token"
+      inputmode="numeric"
+      pattern="[0-9]*"
+      maxlength="6"
+      required
+    />
+    <button type="submit" class="primary-button">Confirm and enable</button>
+  </form>
+
+  <p class="switch-link"><a href="/dashboard">Cancel</a></p>
+</div>
+
+<%- include('partials/footer') %>

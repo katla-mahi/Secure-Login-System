@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= locals.title || "Secure Login App" %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="brand">🔒 SecureLoginApp</a>
+    <div class="nav-links">
+      <% if (isLoggedIn) { %>
+        <span class="nav-user">Hi, <%= currentUsername %></span>
+        <form action="/logout" method="POST" class="inline-form">
+          <button type="submit" class="link-button">Logout</button>
+        </form>
+      <% } else { %>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      <% } %>
+    </div>
+  </nav>
+  <main class="container">

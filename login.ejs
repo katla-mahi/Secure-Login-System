@@ -1,0 +1,48 @@
+<%- include('partials/header') %>
+
+<div class="card">
+  <h1>Log in</h1>
+
+  <% if (successMessages && successMessages.length) { %>
+    <ul class="success-list">
+      <% successMessages.forEach(function(m) { %>
+        <li><%= m %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <% if (errors && errors.length) { %>
+    <ul class="error-list">
+      <% errors.forEach(function(e) { %>
+        <li><%= e.msg %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <form action="/login" method="POST" novalidate>
+    <label for="username">Username</label>
+    <input
+      type="text"
+      id="username"
+      name="username"
+      value="<%= old.username || '' %>"
+      autocomplete="username"
+      required
+    />
+
+    <label for="password">Password</label>
+    <input
+      type="password"
+      id="password"
+      name="password"
+      autocomplete="current-password"
+      required
+    />
+
+    <button type="submit" class="primary-button">Log in</button>
+  </form>
+
+  <p class="switch-link">Don't have an account? <a href="/register">Register</a></p>
+</div>
+
+<%- include('partials/footer') %>
